@@ -4,7 +4,7 @@ require_once __DIR__ . '/../config/db.php';
 function requireLogin()
 {
     if (!isset($_SESSION['user'])) {
-        header('Location: /index.php');
+        header('Location: ../index.php');
         exit;
     }
 }

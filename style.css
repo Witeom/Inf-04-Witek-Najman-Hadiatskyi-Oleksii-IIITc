@@ -5,7 +5,7 @@ body, html {
    margin: 0;
    font-family: "Comic Sans MS";
    display: flex;
-   overflow: hidden;
+   overflow: auto;
 }
 
 .main {
@@ -119,6 +119,7 @@ body, html {
 .app-page {
    width: 96%;
    max-width: 1100px;
+   min-height: calc(100vh - 40px);
    margin: 20px auto;
    background: white;
    border: 3px solid rgb(82, 93, 139);
@@ -151,4 +152,63 @@ body, html {
    padding: 6px;
    margin: 4px;
    border: 2px solid rgb(82, 93, 139);
+   font-family: "Comic Sans MS";
+}
+
+.app-nav {
+   background: rgb(112, 127, 192);
+   border-bottom: 5px dotted black;
+   padding: 8px;
+   margin: -16px -16px 16px;
+}
+
+.app-nav a {
+   color: white;
+   text-decoration: none;
+   background: rgb(82, 93, 139);
+   border: 3px solid black;
+   padding: 5px 8px;
+}
+
+.app-nav form button,
+.app-page button,
+.app-page input[type="submit"] {
+   background: rgb(82, 93, 139);
+   color: white;
+   border: 3px solid black;
+   box-shadow: 3px 3px rgb(82, 93, 139);
+   font-family: "Comic Sans MS";
+   font-weight: bold;
+   cursor: pointer;
+}
+
+.app-nav form button {
+   color: white;
+}
+
+.app-table {
+   display: block;
+   overflow-x: auto;
+   white-space: nowrap;
+}
+
+.error-message {
+   position: absolute;
+   z-index: 5;
+   top: 12%;
+   left: 50%;
+   transform: translateX(-50%);
+   padding: 10px 16px;
+   background: white;
+   border: 3px solid rgb(82, 93, 139);
+   border-radius: 8px;
+   color: #8b0000;
+   font-weight: bold;
+}
+
+.notice {
+   padding: 10px;
+   border: 3px solid rgb(82, 93, 139);
+   background: #eef1ff;
+   margin: 10px 0;
 }

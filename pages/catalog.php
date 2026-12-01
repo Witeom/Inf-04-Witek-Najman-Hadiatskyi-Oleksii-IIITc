@@ -5,7 +5,12 @@ requireLogin();
 
 $search = trim($_GET['search'] ?? '');
 $category = trim($_GET['category'] ?? '');
-$resources = getResources($pdo, $search, $category);
+$building = trim($_GET['building'] ?? '');
+$floor = trim($_GET['floor'] ?? '');
+$room = trim($_GET['room'] ?? '');
+$condition = trim($_GET['condition'] ?? '');
+$status = trim($_GET['status'] ?? '');
+$resources = getResources($pdo, $search, $category, $building, $floor, $room, $condition, $status);
 
 function esc($value)
 {
@@ -26,14 +31,36 @@ function esc($value)
       <a href="catalog.php">Zasoby</a>
       <a href="loan_issue.php">Wypozyczenia</a>
       <a href="tickets.php">Zgloszenia</a>
+      <a href="reports.php">Raporty</a>
       <a href="profile.php">Profil</a>
       <form action="../auth/logout.php" method="POST"><button type="submit">Wyloguj</button></form>
    </nav>
    <h1>Katalog zasobow</h1>
+   <?php if (isset($_GET['success'])) : ?>
+   <div class="notice">Operacja na zasobie zakonczona pomyslnie.</div>
+   <?php elseif (isset($_GET['error'])) : ?>
+   <div class="notice">Nie mozna wykonac operacji. Sprawdz pola formularza i mozliwe zaleznosci zasobu.</div>
+   <?php endif; ?>
    <form class="app-form" method="GET">
       <input type="text" name="search" value="<?php echo esc($search); ?>" placeholder="Nazwa lub numer">
       <input type="text" name="category" value="<?php echo esc($category); ?>" placeholder="Kategoria">
+      <input type="number" name="building" value="<?php echo esc($building); ?>" placeholder="Budynek" min="1">
+      <input type="number" name="floor" value="<?php echo esc($floor); ?>" placeholder="Pietro">
+      <input type="number" name="room" value="<?php echo esc($room); ?>" placeholder="Sala" min="1">
+      <select name="condition">
+         <option value="">Wszystkie stany</option>
+         <?php foreach (['sprawny', 'uszkodzony', 'do naprawy'] as $option) : ?>
+         <option value="<?php echo $option; ?>" <?php echo $condition === $option ? 'selected' : ''; ?>><?php echo $option; ?></option>
+         <?php endforeach; ?>
+      </select>
+      <select name="status">
+         <option value="">Wszystkie statusy</option>
+         <?php foreach (['dostepny', 'wypozyczony', 'w naprawie', 'zutylizowany'] as $option) : ?>
+         <option value="<?php echo $option; ?>" <?php echo $status === $option ? 'selected' : ''; ?>><?php echo $option; ?></option>
+         <?php endforeach; ?>
+      </select>
       <button type="submit">Szukaj</button>
+      <a class="topbarbuttonstyle" href="catalog.php">Wyczysc</a>
    </form>
 
    <?php if (isAdmin()) : ?>
@@ -54,6 +81,8 @@ function esc($value)
       <select name="status">
          <option value="dostepny">dostepny</option>
          <option value="wypozyczony">wypozyczony</option>
+         <option value="w naprawie">w naprawie</option>
+         <option value="zutylizowany">zutylizowany</option>
       </select>
       <button type="submit">Dodaj</button>
    </form>
@@ -92,6 +121,8 @@ function esc($value)
                   <select name="status">
                      <option value="dostepny" <?php echo $resource['Status'] === 'dostepny' ? 'selected' : ''; ?>>dostepny</option>
                      <option value="wypozyczony" <?php echo $resource['Status'] === 'wypozyczony' ? 'selected' : ''; ?>>wypozyczony</option>
+                     <option value="w naprawie" <?php echo $resource['Status'] === 'w naprawie' ? 'selected' : ''; ?>>w naprawie</option>
+                     <option value="zutylizowany" <?php echo $resource['Status'] === 'zutylizowany' ? 'selected' : ''; ?>>zutylizowany</option>
                   </select>
                   <button type="submit">Zapisz</button>
                </form>

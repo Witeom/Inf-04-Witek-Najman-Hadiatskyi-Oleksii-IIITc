@@ -7,6 +7,9 @@
    <title>EduResource Manager</title>
 </head>
 <body>
+   <?php if (isset($_GET['error'])) : ?>
+   <div class="error-message">Nieprawidlowy login lub haslo.</div>
+   <?php endif; ?>
    <div class="main">
       <div class="topbar">
          <h1 class="logo">EduResource Manager</h1>

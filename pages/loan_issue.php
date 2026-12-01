@@ -26,10 +26,16 @@ function escLoan($value)
       <a href="catalog.php">Zasoby</a>
       <a href="loan_issue.php">Wypozyczenia</a>
       <a href="tickets.php">Zgloszenia</a>
+      <a href="reports.php">Raporty</a>
       <a href="profile.php">Profil</a>
       <form action="../auth/logout.php" method="POST"><button type="submit">Wyloguj</button></form>
    </nav>
    <h1>Wypozyczenia i zwroty</h1>
+   <?php if (isset($_GET['success'])) : ?>
+   <div class="notice">Operacja wypozyczenia lub zwrotu zakonczona pomyslnie.</div>
+   <?php elseif (isset($_GET['error'])) : ?>
+   <div class="notice">Nie mozna wykonac operacji. Sprawdz date, dostepnosc zasobu i status wypozyczenia.</div>
+   <?php endif; ?>
    <?php if (isAdmin()) : ?>
    <h2>Wypozycz zasob</h2>
    <form class="app-form" action="../actions/loan_action.php" method="POST">
@@ -46,7 +52,7 @@ function escLoan($value)
          <option value="<?php echo (int) $user['ID']; ?>"><?php echo escLoan($user['Imie'] . ' ' . $user['Nazwisko'] . ' (' . $user['Login'] . ')'); ?></option>
          <?php endforeach; ?>
       </select>
-      <input type="date" name="due_date" required>
+      <input type="date" name="due_date" required min="<?php echo date('Y-m-d'); ?>">
       <button type="submit">Wypozycz</button>
    </form>
    <?php endif; ?>

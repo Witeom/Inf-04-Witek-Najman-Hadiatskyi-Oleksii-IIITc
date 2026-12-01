@@ -10,12 +10,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $action = $_POST['action'] ?? '';
 if ($action === 'create') {
-    createTicket(
+    $resourceId = (int) ($_POST['resource_id'] ?? 0);
+    $description = trim($_POST['description'] ?? '');
+    if (!$resourceId || $description === '') {
+        header('Location: ../pages/tickets.php?error=validation');
+        exit;
+    }
+    $created = createTicket(
         $pdo,
-        (int) $_POST['resource_id'],
+        $resourceId,
         (int) $_SESSION['user']['ID'],
         trim($_POST['type'] ?? 'nie_wiem'),
-        trim($_POST['description'] ?? '')
+        $description
     );
 } elseif ($action === 'close' && isAdmin()) {
     closeTicket($pdo, (int) $_POST['ticket_id']);

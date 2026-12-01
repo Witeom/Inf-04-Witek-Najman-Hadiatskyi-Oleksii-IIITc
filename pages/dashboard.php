@@ -22,6 +22,7 @@ $name = htmlspecialchars($_SESSION['user']['Imie'] . ' ' . $_SESSION['user']['Na
       <a href="catalog.php">Zasoby</a>
       <a href="loan_issue.php">Wypozyczenia</a>
       <a href="tickets.php">Zgloszenia</a>
+      <a href="reports.php">Raporty</a>
       <a href="profile.php">Profil</a>
       <form action="../auth/logout.php" method="POST"><button type="submit">Wyloguj</button></form>
    </nav>

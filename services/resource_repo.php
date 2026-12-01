@@ -1,6 +1,6 @@
 <?php
 
-function getResources($pdo, $search = '', $category = '')
+function getResources($pdo, $search = '', $category = '', $building = '', $floor = '', $room = '', $condition = '', $status = '')
 {
     $sql = 'SELECT * FROM zasoby_szkolne WHERE 1=1';
     $params = [];
@@ -12,6 +12,26 @@ function getResources($pdo, $search = '', $category = '')
     if ($category !== '') {
         $sql .= ' AND Kategoria = :category';
         $params['category'] = $category;
+    }
+    if ($building !== '') {
+        $sql .= ' AND Budynek = :building';
+        $params['building'] = (int) $building;
+    }
+    if ($floor !== '') {
+        $sql .= ' AND Pietro = :floor';
+        $params['floor'] = (int) $floor;
+    }
+    if ($room !== '') {
+        $sql .= ' AND Sala = :room';
+        $params['room'] = (int) $room;
+    }
+    if ($condition !== '') {
+        $sql .= ' AND Stan = :condition';
+        $params['condition'] = $condition;
+    }
+    if ($status !== '') {
+        $sql .= ' AND Status = :status';
+        $params['status'] = $status;
     }
 
     $sql .= ' ORDER BY Nazwa, Numer';

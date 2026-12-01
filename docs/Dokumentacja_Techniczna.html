@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Dokumentacja techniczna - EduResource Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; line-height: 1.5; }
+    h1, h2 { color: rgb(82,93,139); }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #777; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Dokumentacja techniczna - EduResource Manager</h1>
+  <h2>1. Cel projektu</h2>
+  <p>Internetowa aplikacja do ewidencji zasobów szkolnych, wypożyczeń i zgłoszeń problemowych.</p>
+  <h2>2. Stos technologiczny</h2>
+  <p>PHP 8, PDO/MySQL, HTML5, CSS3 i JavaScript ES6.</p>
+  <h2>3. Architektura</h2>
+  <ul>
+    <li><code>config/</code> - połączenie z bazą i sesja;</li>
+    <li><code>auth/</code> - logowanie i autoryzacja;</li>
+    <li><code>services/</code> - repozytoria i operacje bazodanowe;</li>
+    <li><code>actions/</code> - obsługa formularzy POST;</li>
+    <li><code>pages/</code> - widoki serwerowe.</li>
+  </ul>
+  <h2>4. Struktura bazy danych</h2>
+  <table>
+    <tr><th>Tabela</th><th>Opis</th></tr>
+    <tr><td>uzytkownicy</td><td>Konta, login, e-mail, hasło i poziom dostępu.</td></tr>
+    <tr><td>zasoby_szkolne</td><td>Nazwa, numer, kategoria, lokalizacja, stan i status.</td></tr>
+    <tr><td>wyporzyczenia</td><td>Powiązanie zasobu z użytkownikiem i termin zwrotu.</td></tr>
+    <tr><td>tickety</td><td>Zgłoszenia problemów dotyczących zasobów.</td></tr>
+  </table>
+  <h2>5. Bezpieczeństwo i role</h2>
+  <p>Dostęp administratora to wartość Dostep większa lub równa 9. Pozostali użytkownicy mają dostep równy 1. Hasła są porównywane funkcją password_verify. Zapytania bazodanowe wykorzystują PDO i parametryzowane instrukcje.</p>
+</body>
+</html>

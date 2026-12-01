@@ -25,10 +25,14 @@ function escTicket($value)
       <a href="catalog.php">Zasoby</a>
       <a href="loan_issue.php">Wypozyczenia</a>
       <a href="tickets.php">Zgloszenia</a>
+      <a href="reports.php">Raporty</a>
       <a href="profile.php">Profil</a>
       <form action="../auth/logout.php" method="POST"><button type="submit">Wyloguj</button></form>
    </nav>
    <h1>Zgloszenia problemow</h1>
+   <?php if (isset($_GET['error'])) : ?>
+   <div class="notice">Wybierz zasob i wpisz opis problemu.</div>
+   <?php endif; ?>
    <h2>Dodaj zgloszenie</h2>
    <form class="app-form" action="../actions/ticket_action.php" method="POST">
       <input type="hidden" name="action" value="create">

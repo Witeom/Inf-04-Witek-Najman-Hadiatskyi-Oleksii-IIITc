@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $action = $_POST['action'] ?? '';
 try {
     if ($action === 'create') {
-        createResource($pdo, [
+        $data = [
             'name' => trim($_POST['name']),
             'number' => trim($_POST['number']),
             'category' => trim($_POST['category']),
@@ -20,9 +20,16 @@ try {
             'room' => $_POST['room'],
             'condition' => $_POST['condition'] ?? 'sprawny',
             'status' => $_POST['status'] ?? 'dostepny',
-        ]);
+        ];
+        if ($data['name'] === '' || $data['number'] === '' || $data['category'] === '' || (int) $data['building'] < 1 || (int) $data['room'] < 1) {
+            header('Location: ../pages/catalog.php?error=validation');
+            exit;
+        }
+        createResource($pdo, $data);
+        header('Location: ../pages/catalog.php?success=created');
+        exit;
     } elseif ($action === 'update') {
-        updateResource($pdo, $_POST['id'], [
+        $data = [
             'name' => trim($_POST['name']),
             'number' => trim($_POST['number']),
             'category' => trim($_POST['category']),
@@ -31,9 +38,18 @@ try {
             'room' => $_POST['room'],
             'condition' => $_POST['condition'] ?? 'sprawny',
             'status' => $_POST['status'] ?? 'dostepny',
-        ]);
+        ];
+        if ($data['name'] === '' || $data['number'] === '' || $data['category'] === '' || (int) $data['building'] < 1 || (int) $data['room'] < 1) {
+            header('Location: ../pages/catalog.php?error=validation');
+            exit;
+        }
+        updateResource($pdo, $_POST['id'], $data);
+        header('Location: ../pages/catalog.php?success=updated');
+        exit;
     } elseif ($action === 'delete') {
         deleteResource($pdo, $_POST['id']);
+        header('Location: ../pages/catalog.php?success=deleted');
+        exit;
     }
 } catch (PDOException $exception) {
     header('Location: ../pages/catalog.php?error=1');

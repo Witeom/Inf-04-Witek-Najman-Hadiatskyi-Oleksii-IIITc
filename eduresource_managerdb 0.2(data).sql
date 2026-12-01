@@ -7,7 +7,14 @@ CREATE DATABASE IF NOT EXISTS `eduresource_managerdb`
 	COLLATE utf8mb4_unicode_ci;
 USE `eduresource_managerdb`;
 
-CREATE TABLE `uzytkownicy` (
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `tickety`;
+DROP TABLE IF EXISTS `wyporzyczenia`;
+DROP TABLE IF EXISTS `zasoby_szkolne`;
+DROP TABLE IF EXISTS `uzytkownicy`;
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE IF NOT EXISTS `uzytkownicy` (
 	`ID` INT(11) NOT NULL AUTO_INCREMENT,
 	`Imie` VARCHAR(100) NOT NULL,
 	`Nazwisko` VARCHAR(100) NOT NULL,
@@ -22,7 +29,7 @@ CREATE TABLE `uzytkownicy` (
 	UNIQUE KEY `uq_uzytkownicy_email` (`Email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `zasoby_szkolne` (
+CREATE TABLE IF NOT EXISTS `zasoby_szkolne` (
 	`ID` INT(11) NOT NULL AUTO_INCREMENT,
 	`Nazwa` VARCHAR(150) NOT NULL,
 	`Numer` VARCHAR(64) NOT NULL,
@@ -39,7 +46,7 @@ CREATE TABLE `zasoby_szkolne` (
 	KEY `idx_zasoby_stan_status` (`Stan`, `Status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `wyporzyczenia` (
+CREATE TABLE IF NOT EXISTS `wyporzyczenia` (
 	`ID` INT(11) NOT NULL AUTO_INCREMENT,
 	`Zasob_ID` INT(11) NOT NULL,
 	`Uzytkownik_ID` INT(11) NOT NULL,
@@ -57,7 +64,7 @@ CREATE TABLE `wyporzyczenia` (
 		REFERENCES `uzytkownicy` (`ID`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `tickety` (
+CREATE TABLE IF NOT EXISTS `tickety` (
 	`ID` INT(11) NOT NULL AUTO_INCREMENT,
 	`Zasob_ID` INT(11) NOT NULL,
 	`Autor_ID` INT(11) NOT NULL,
@@ -79,102 +86,28 @@ CREATE TABLE `tickety` (
 		REFERENCES `uzytkownicy` (`ID`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-WITH RECURSIVE `seq` AS (
-	SELECT 1 AS `n`
-	UNION ALL
-	SELECT `n` + 1 FROM `seq` WHERE `n` < 31
-)
-INSERT INTO `zasoby_szkolne` (`Nazwa`, `Numer`, `Kategoria`, `Budynek`, `Pietro`, `Sala`, `Stan`, `Status`)
-SELECT
-	CONCAT('Komputer stacjonarny #', LPAD(`n`, 2, '0')),
-	CONCAT('B1-P1-S107-PC-', LPAD(`n`, 2, '0')),
-	'komputer',
-	1, 1, 107,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	CONCAT('Monitor #', LPAD(`n`, 2, '0')),
-	CONCAT('B1-P1-S107-MON-', LPAD(`n`, 2, '0')),
-	'monitor',
-	1, 1, 107,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	CONCAT('Klawiatura #', LPAD(`n`, 2, '0')),
-	CONCAT('B1-P1-S107-KBD-', LPAD(`n`, 2, '0')),
-	'klawiatura',
-	1, 1, 107,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	CONCAT('Mysz #', LPAD(`n`, 2, '0')),
-	CONCAT('B1-P1-S107-MSE-', LPAD(`n`, 2, '0')),
-	'mysz',
-	1, 1, 107,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	'Projektor multimedialny',
-	'B1-P1-S107-PRJ-01',
-	'projektor',
-	1, 1, 107,
-	'sprawny', 'dostepny'
-UNION ALL
-SELECT
-	CONCAT('Laptop szkolny #', LPAD(`n`, 2, '0')),
-	CONCAT('B2-P2-S205-NB-', LPAD(`n`, 2, '0')),
-	'laptop',
-	2, 2, 5,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	'Projektor multimedialny',
-	'B2-P2-S205-PRJ-01',
-	'projektor',
-	2, 2, 5,
-	'sprawny', 'dostepny'
-UNION ALL
-SELECT
-	CONCAT('Komputer stacjonarny #', LPAD(`n`, 2, '0')),
-	CONCAT('B2-P2-S206-PC-', LPAD(`n`, 2, '0')),
-	'komputer',
-	2, 2, 6,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	'Projektor multimedialny',
-	'B2-P2-S206-PRJ-01',
-	'projektor',
-	2, 2, 6,
-	'sprawny', 'dostepny'
-UNION ALL
-SELECT
-	CONCAT('Komputer stacjonarny #', LPAD(`n`, 2, '0')),
-	CONCAT('B2-P2-S207-PC-', LPAD(`n`, 2, '0')),
-	'komputer',
-	2, 2, 7,
-	'sprawny', 'dostepny'
-FROM `seq`
-UNION ALL
-SELECT
-	'Projektor multimedialny',
-	'B2-P2-S207-PRJ-01',
-	'projektor',
-	2, 2, 7,
-	'sprawny', 'dostepny';
+INSERT IGNORE INTO `zasoby_szkolne`
+	(`Nazwa`, `Numer`, `Kategoria`, `Budynek`, `Pietro`, `Sala`, `Stan`, `Status`)
+VALUES
+	('Komputer stacjonarny #01', 'B1-P1-S107-PC-01', 'komputer', 1, 1, 107, 'sprawny', 'dostepny'),
+	('Komputer stacjonarny #02', 'B1-P1-S107-PC-02', 'komputer', 1, 1, 107, 'sprawny', 'dostepny'),
+	('Monitor #01', 'B1-P1-S107-MON-01', 'monitor', 1, 1, 107, 'sprawny', 'dostepny'),
+	('Klawiatura #01', 'B1-P1-S107-KBD-01', 'klawiatura', 1, 1, 107, 'sprawny', 'dostepny'),
+	('Mysz #01', 'B1-P1-S107-MSE-01', 'mysz', 1, 1, 107, 'sprawny', 'dostepny'),
+	('Projektor multimedialny', 'B1-P1-S107-PRJ-01', 'projektor', 1, 1, 107, 'sprawny', 'dostepny'),
+	('Laptop szkolny #01', 'B2-P2-S205-NB-01', 'laptop', 2, 2, 205, 'sprawny', 'dostepny'),
+	('Projektor multimedialny', 'B2-P2-S206-PRJ-01', 'projektor', 2, 2, 206, 'sprawny', 'dostepny');
 
 INSERT IGNORE INTO `uzytkownicy`
 	(`Imie`, `Nazwisko`, `Stanowisko`, `Dostep`, `Login`, `Email`, `Haslo`)
 VALUES
 	('Admin', 'Systemu', 'Administrator', 9, 'admin', 'admin@eduresource.local',
-	 '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi'),
+	 '$2y$10$mYNCDJsse1lRfx4LkxlaYujrfcSJv9Xm6TmripOYus8qAY5gTVPCK'),
 	('Jan', 'Uczen', 'Uczen', 1, 'jan', 'jan@eduresource.local',
-	 '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi');
+	 '$2y$10$mYNCDJsse1lRfx4LkxlaYujrfcSJv9Xm6TmripOYus8qAY5gTVPCK');
+
+UPDATE `uzytkownicy`
+SET `Haslo` = '$2y$10$mYNCDJsse1lRfx4LkxlaYujrfcSJv9Xm6TmripOYus8qAY5gTVPCK'
+WHERE `Login` IN ('admin', 'jan');
 
 COMMIT;

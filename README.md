@@ -1,5 +1,7 @@
 # EduResource Manager
 
+Prosta aplikacja webowa do zarzadzania zasobami szkolnymi, wypozyczeniami i zgloszeniami problemow.
+
 ## Wymagania
 
 - PHP 8.1 lub nowszy
@@ -8,9 +10,24 @@
 
 ## Uruchomienie
 
-1. Zaimportuj plik `eduresource_managerdb 0.2(data).sql` do MySQL.
-2. Umiesc projekt w katalogu serwera WWW.
-3. Otworz `index.php`.
+### XAMPP w systemie Windows
+
+1. Zainstaluj XAMPP i uruchom **Apache** oraz **MySQL**.
+2. Skopiuj katalog projektu do `C:\xampp\htdocs\EduResourceManager`.
+3. Otworz `http://localhost/phpmyadmin`.
+4. Zaimportuj plik `eduresource_managerdb 0.2(data).sql`.
+5. Otworz `http://localhost/EduResourceManager/index.php`.
+
+Plik SQL tworzy baze `eduresource_managerdb`, wszystkie tabele oraz przykladowe dane.
+
+### Wlasna konfiguracja bazy
+
+Zamiast domyslnych wartosci mozna ustawic zmienne srodowiskowe:
+
+- `DB_HOST`
+- `DB_NAME`
+- `DB_USER`
+- `DB_PASSWORD`
 
 ## Dane logowania
 
@@ -31,3 +48,5 @@ Mozna zmienic dane logowania albo ustawienia bazowe przez zmienne srodowiskowe:
 - CRUD zasobow dla administratora
 - wypozyczanie i zwrot zasobow
 - zgloszenia problemow i zamykanie zgloszen
+- raport uszkodzonych i przeterminowanych zasobow
+- filtry po nazwie, numerze, kategorii, lokalizacji, stanie i statusie

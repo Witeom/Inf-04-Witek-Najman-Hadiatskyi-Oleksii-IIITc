@@ -14,11 +14,18 @@ if ($action === 'issue' && isAdmin()) {
     $userId = (int) $_POST['user_id'];
     $dueDate = $_POST['due_date'] ?? '';
 
-    if ($resourceId && $userId && preg_match('/^\d{4}-\d{2}-\d{2}$/', $dueDate)) {
-        issueResource($pdo, $resourceId, $userId, $dueDate);
+    if ($resourceId && $userId && preg_match('/^\d{4}-\d{2}-\d{2}$/', $dueDate) && $dueDate >= date('Y-m-d')) {
+        $issued = issueResource($pdo, $resourceId, $userId, $dueDate);
+        header('Location: ../pages/loan_issue.php?' . ($issued ? 'success=issued' : 'error=resource'));
+        exit;
+    } else {
+        header('Location: ../pages/loan_issue.php?error=date');
+        exit;
     }
 } elseif ($action === 'return' && isAdmin()) {
-    returnResource($pdo, (int) $_POST['loan_id']);
+    $returned = returnResource($pdo, (int) $_POST['loan_id']);
+    header('Location: ../pages/loan_issue.php?' . ($returned ? 'success=returned' : 'error=loan'));
+    exit;
 }
 
 header('Location: ../pages/loan_issue.php');
